@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>newsFusion 1.0 - Readme</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; margin: 1.2rem; }
+  h1, h2, h3 { margin-top: 1.2rem; }
+  code, kbd { font-family: Consolas, Menlo, monospace; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; }
+  th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; }
+  .note { background: #fff7e6; border: 1px solid #ffd27a; padding: 0.6rem; }
+</style>
+</head>
+<body>
+
+<h1>newsFusion 1.0</h1>
+<p><strong>newsFusion</strong> is an NVDA add-on that provides a fast, keyboard-driven UK news feed with a clean, distraction-free article view.
+It is inspired by the workflow of <strong>wikiFusion</strong>: quick to open, quick to read, and easy to navigate with NVDA.</p>
+
+<h2>Key features</h2>
+<ul>
+  <li><strong>Top Stories</strong> merged view across enabled sources</li>
+  <li><strong>De-duplication</strong> (removes tracking parameters and duplicate links)</li>
+  <li><strong>Clean article text</strong> (strips HTML from feed summaries; Guardian can optionally load full text via API)</li>
+  <li><strong>Custom feeds</strong> (add, edit, remove, and reorder RSS/Atom sources)</li>
+  <li><strong>Sounds</strong> for refresh, success, and error states (optional)</li>
+</ul>
+
+<h2>Opening newsFusion</h2>
+<p>Default gesture:</p>
+<p><kbd>NVDA</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></p>
+<p>You can remap this (and any other gestures) in <em>NVDA Menu → Preferences → Input Gestures…</em>.</p>
+
+<h2>Keyboard shortcuts</h2>
+<table>
+  <thead>
+    <tr><th>Shortcut</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><kbd>NVDA</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Open newsFusion</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Load the selected story into the article viewer</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Open the selected story in your browser</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Open the current (loaded) story in your browser, or the selected story if none is loaded</td></tr>
+    <tr><td><kbd>F5</kbd></td><td>Refresh feeds</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close the dialog (hides it; content is preserved until you clear or refresh)</td></tr>
+  </tbody>
+</table>
+
+<h2>Main window layout</h2>
+
+<h3>Filter box</h3>
+<p>Type a word or phrase and press <kbd>Enter</kbd> in the filter box to narrow results.</p>
+<div class="note">
+  <strong>Selection on search:</strong> When a filter is active, newsFusion focuses the most relevant Top Stories result automatically.
+</div>
+
+<h3>Sources tree</h3>
+<p>The sources tree contains:</p>
+<ul>
+  <li><strong>Top Stories</strong> (expanded by default)</li>
+  <li>One bucket per source (BBC / Sky / Guardian and any custom feeds)</li>
+</ul>
+<div class="note">
+  <strong>Expansion behavior:</strong> Only <strong>Top Stories</strong> is expanded automatically. All other sources remain collapsed until you expand them manually (wikiFusion-style).
+</div>
+
+<h3>Article viewer</h3>
+<p>The article viewer shows clean text from the feed (HTML stripped). For Guardian links, you can optionally use the Guardian Content API to retrieve fuller text.</p>
+
+<h2>Settings</h2>
+<p>Open: <em>NVDA Menu → Preferences → Settings → News Fusion</em></p>
+
+<h3>General</h3>
+<ul>
+  <li><strong>Enable sounds</strong> – plays sounds for refresh/success/error</li>
+  <li><strong>Refresh feeds when opening the dialog</strong> – automatically refresh on open</li>
+  <li><strong>Remove duplicate stories</strong> – de-duplicates across sources (recommended)</li>
+  <li><strong>Max items per feed</strong> – limits how many items are loaded per source</li>
+  <li><strong>Top Stories size</strong> – limits how many items appear in Top Stories</li>
+</ul>
+
+<h3>Guardian full text (optional)</h3>
+<ul>
+  <li><strong>Guardian Content API key</strong> – if set, Guardian stories can load fuller article text</li>
+  <li><strong>Prefer Guardian API for Guardian article text</strong> – uses the API when available</li>
+</ul>
+
+<h3>Built-in sources</h3>
+<p>You can enable/disable the built-in UK sources (BBC, Sky, Guardian).</p>
+
+<h3>Custom sources</h3>
+<p>You can add your own RSS/Atom feeds.</p>
+<ul>
+  <li>Use <strong>Add…</strong> to add a feed URL (name is optional).</li>
+  <li>If you leave the name blank, newsFusion attempts to detect it automatically from the feed title.</li>
+  <li>You can edit, remove, and reorder feeds using the buttons provided.</li>
+</ul>
+
+<h2>Notes</h2>
+<ul>
+  <li>Some feeds only provide a summary rather than full article text. In those cases, use <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Alt</kbd>+<kbd>O</kbd> to open the full story in your browser.</li>
+  <li>If a feed fails to refresh, the error will be shown in the article viewer.</li>
+</ul>
+
+<p><strong>Version:</strong> 1.0</p>
+
+</body>
+</html>
